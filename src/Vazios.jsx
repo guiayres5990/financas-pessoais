@@ -34,7 +34,7 @@ export function BoasVindas({ apelido, t, onNovo }) {
 }
 
 // Mensagem de vazio dentro de um cartão: falcão opcional, título opcional, texto e botão opcional.
-export function Vazio({ titulo, texto, falcao = false, botao, onBotao, id }) {
+export function Vazio({ titulo, texto, falcao = false, botao, onBotao, id, icone = "ph-plus" }) {
   return (
     <div className="vazio" id={id}>
       {falcao && <span className="vazio-falcao" aria-hidden="true"><Logo variant="simbolo" /></span>}
@@ -42,7 +42,7 @@ export function Vazio({ titulo, texto, falcao = false, botao, onBotao, id }) {
       <p className="vazio-texto">{texto}</p>
       {botao && (
         <button type="button" className="btn btn-secondary vazio-btn" onClick={onBotao}>
-          <i className="ph ph-plus" aria-hidden="true" /> {botao}
+          <i className={"ph " + icone} aria-hidden="true" /> {botao}
         </button>
       )}
     </div>

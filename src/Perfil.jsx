@@ -213,7 +213,7 @@ export default function Perfil({ email, perfil, apelidoPadrao, t, onSalvar, onEx
           </div>
           <div className="field">
             <label>{t.nascimentoLabel}</label>
-            <input className="input" type="date" min={nascMin} max={nascMax} value={nascTxt} disabled={salvandoOpc}
+            <input className={"input" + (nascTxt ? "" : " input-vazio")} type="date" min={nascMin} max={nascMax} value={nascTxt} disabled={salvandoOpc}
               onChange={ev => { setNascTxt(ev.target.value); setErros(x => ({ ...x, nasc: null })); setMsgOpc(null); }} />
             <Erro texto={erros.nasc} />
           </div>

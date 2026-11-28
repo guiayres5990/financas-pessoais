@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import Avatar from "./Avatar";
+import { FEEDBACK_URL, FEEDBACK_EMAIL } from "./config";
 
 // Chip da conta no rodapé da barra lateral + menu (popover) com Perfil, Exportar CSV,
 // Legal (abre a Política de Privacidade) e Sair. Excluir a conta fica na página de Perfil.
@@ -62,6 +63,17 @@ export default function MenuConta({ apelido, foto, email, t, onPerfil, onExporta
           <Item icone="ph-user-circle" texto={t.menuPerfil} onClick={() => escolher(onPerfil)} />
           <Item icone="ph-download-simple" texto={t.exportarCSV} onClick={() => escolher(onExportar)} />
           <Item icone="ph-scales" texto={t.menuLegal} onClick={() => escolher(onPrivacidade)} />
+          {/* feedback: link do formulário (src/config.js) ou, se vazio, e-mail com assunto e roteiro */}
+          <a role="menuitem" className="conta-item conta-item-feedback" onClick={() => setAberto(false)}
+            {...(FEEDBACK_URL
+              ? { href: FEEDBACK_URL, target: "_blank", rel: "noopener noreferrer" }
+              : { href: "mailto:" + FEEDBACK_EMAIL + "?subject=" + encodeURIComponent(t.feedbackAssunto) + "&body=" + encodeURIComponent(t.feedbackCorpo) })}>
+            <i className="ph ph-chat-circle-dots" />
+            <span className="conta-item-txt">
+              <span>{t.menuFeedback}</span>
+              <span className="conta-item-apoio">{t.menuFeedbackApoio}</span>
+            </span>
+          </a>
           <div className="conta-div" />
           <Item icone="ph-sign-out" texto={t.sair} onClick={() => escolher(onSair)} />
         </div>

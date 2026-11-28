@@ -17,7 +17,9 @@ Sempre respeitar a REGRA DE DADOS do `CLAUDE.md` (nada de gravar no Firebase).
 
 - **Painel de novo lançamento (teste de interface):** substituiu a página Lançar. Falta o dono testar salvar de verdade numa conta de teste (ao salvar: fecha, mostra "Lançamento salvo" e a página atualiza). Se não gostar, para desfazer: `git revert` do commit "Painel de novo lançamento (teste)" (achar com `git log --oneline --grep "Painel de novo"`).
 
-- **Contraste do token `--color-neutral-600` no tema escuro (decisão do dono):** hoje `#8A7C6D` dá 4,32:1 na superfície `#201813` e 3,89:1 em `#2A211B` (abaixo do AA 4,5:1 para texto pequeno: rótulos em caixa alta dos cartões, %, meses do gráfico, datas, "1 lançamento · 60%"). Sugestão: `#968878` (o mesmo valor do `--color-neutral-500` do escuro) → 5,07:1 e 4,57:1. Não foi trocado sem OK, porque muda a paleta.
+- **Preencher `FEEDBACK_URL`** em `src/config.js` quando o formulário de feedback existir (hoje o item abre um e-mail).
+- **Categorias de receita:** Despesa e Receita usam a mesma lista de categorias e trocar o tipo no painel não muda a categoria (por isso apareceu "Receita · Alimentação"). Não é bug de código; ter categorias próprias para receita (ex.: Salário, Bolsa, Estágio) é decisão do dono e muda o significado dos dados.
+- **Salvar com rede instável:** o aviso imediato vale quando o aparelho sabe que está offline (`navigator.onLine`). Com "internet que não responde" o Firestore ainda pode deixar "Salvando…" esperando; um tempo-limite foi evitado porque a gravação continua na fila e poderia duplicar se a pessoa salvasse de novo.
 - **Testar o painel num iPhone/Android de verdade:** o teclado virtual não dá para simular aqui; o painel tem rolagem própria e margem para o campo focado, mas falta conferir no aparelho.
 
 ## Próximos
@@ -61,4 +63,6 @@ Sempre respeitar a REGRA DE DADOS do `CLAUDE.md` (nada de gravar no Firebase).
 | Relatório: setas entre ciclos (até o 1º lançamento e até o ciclo de hoje, "em andamento") e dia de pagamento lembrado no navegador | 28/11/2026 |
 | Relatório: atalho selecionado, setas, campos e "Período:" sempre com o mesmo intervalo (fonte única `cicloDatas`) | 28/11/2026 |
 | Passada de qualidade no celular (375/320) e no tema escuro: lista em blocos, menu em linha própria, toque de 44px, campos de 16px, placeholders e textos com contraste AA, `color-scheme`, tema sem piscar | 29/11/2026 |
+| Decisão do dono: manter `--color-neutral-600` do escuro (`#8A7C6D`, 4,32:1) como está | 29/11/2026 |
+| Fechamento do frontend: card "Veja" sem projeção e 8º recurso "Ocultar valores"; Relatório abre no ciclo útil; erro de carga com "Tentar de novo"; aviso sem internet; salvar offline avisa na hora; feedback no menu; data vazia do Perfil e card do hero | 29/11/2026 |
 | Bug do valor: "1.000,50" virava R$ 1,00. Agora `parseValor` lê o valor, mostra a prévia e recusa entradas inválidas (lançamentos antigos gravados errado não foram mexidos: o dono apaga e recria) | `c1b79f1` |

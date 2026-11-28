@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import jsPDF from "jspdf";
 import { CATS_BASE, fmt } from "./App";
 import { Vazio } from "./Vazios";
@@ -62,7 +62,9 @@ export default function Relatorio({ txs, userEmail, privado, t = {}, lang = "pt"
     ];
   }
   // ao abrir: se houver dia guardado, aplica o mesmo ciclo que o clique no atalho aplicaria
+  // (o ciclo mais recente com lançamentos; ajustado quando os lançamentos já estiverem na tela)
   const [diaInicial] = useState(lerDiaSalvo);
+  const [ajustarAoAbrir, setAjustarAoAbrir] = useState(!!diaInicial);
   // datas digitadas à mão (usadas só quando não há atalho selecionado)
   const [manIni, setManIni] = useState(() => isoLocal(new Date(hoje.getFullYear(), hoje.getMonth(), 1)));
   const [manFim, setManFim] = useState(() => isoLocal(hoje));
@@ -97,11 +99,13 @@ export default function Relatorio({ txs, userEmail, privado, t = {}, lang = "pt"
     ? new Date(iso + "T12:00:00").toLocaleDateString("en-US", comAno ? { month: "short", day: "numeric", year: "numeric" } : { month: "short", day: "numeric" })
     : iso.slice(8, 10) + "/" + iso.slice(5, 7) + (comAno ? "/" + iso.slice(0, 4) : "");
   const invertido = dataInicio && dataFim && dataInicio > dataFim;
-  // Clicar no atalho: aplica o ciclo do atalho (desloc 0) e guarda o dia. Clicar de novo no já
-  // selecionado: desmarca e apaga o dia guardado (as datas ficam como estão).
+  // Clicar no atalho: abre o ciclo mais recente com lançamentos (ou, sem nenhum, o ciclo em
+  // andamento) e guarda o dia. Clicar de novo no já selecionado: desmarca e apaga o dia guardado
+  // (as datas ficam como estão).
   function periodoFixo(dia) {
+    setAjustarAoAbrir(false);
     if (cicloAtivo === dia) { setManIni(dataInicio); setManFim(dataFim); setCicloAtivo(null); setDesloc(0); salvarDia(null); return; }
-    setCicloAtivo(dia); setDesloc(0); salvarDia(dia);
+    setCicloAtivo(dia); setDesloc(melhorDesloc(dia)); salvarDia(dia);
   }
 
   // Navegação entre ciclos (setas). Limite de trás: ciclo do 1º lançamento da conta (txs já
@@ -115,11 +119,28 @@ export default function Relatorio({ txs, userEmail, privado, t = {}, lang = "pt"
     if (primeiraData) while (min > -240 && cicloDatas(dia, min)[0] > primeiraData) min--;
     return { min: Math.min(min, 0), max: Math.max(max, 0) };
   };
+  // ciclo útil: do ciclo de hoje para trás, o primeiro que tem lançamentos (só os txs já carregados);
+  // se nenhum tiver, o ciclo em andamento (o que contém hoje)
+  const melhorDesloc = dia => {
+    const { min, max } = limites(dia);
+    for (let k = max; k >= min; k--) {
+      const [ini, fim] = cicloDatas(dia, k);
+      if (txs.some(tx => tx.data >= ini && tx.data <= fim)) return k;
+    }
+    return max;
+  };
+  // dia restaurado do localStorage: posiciona no ciclo útil assim que os lançamentos chegam
+  useEffect(() => {
+    if (!ajustarAoAbrir || !cicloAtivo) return;
+    setDesloc(melhorDesloc(cicloAtivo));
+    if (txs.length) setAjustarAoAbrir(false);
+  }, [txs, ajustarAoAbrir, cicloAtivo]); // eslint-disable-line react-hooks/exhaustive-deps
   const lim = cicloAtivo ? limites(cicloAtivo) : { min: 0, max: 0 };
   const podeVoltar = !!cicloAtivo && desloc > lim.min;
   const podeAvancar = !!cicloAtivo && desloc < lim.max;
   function andarCiclo(passo) {
     if (!cicloAtivo || (passo < 0 && !podeVoltar) || (passo > 0 && !podeAvancar)) return;
+    setAjustarAoAbrir(false);
     setDesloc(desloc + passo);
   }
   const cicloEmAndamento = !!cicloAtivo && dataInicio <= hojeIso && hojeIso <= dataFim;
@@ -324,7 +345,7 @@ export default function Relatorio({ txs, userEmail, privado, t = {}, lang = "pt"
           <p id="ciclo-rotulo" className="ciclo-rotulo">{t.cicloRotulo}</p>
           <div className="chips" role="group" aria-labelledby="ciclo-rotulo">
             {CICLOS.map(d => {
-              const [ini, fim] = cicloAtivo === d ? [dataInicio, dataFim] : cicloDatas(d);
+              const [ini, fim] = cicloAtivo === d ? [dataInicio, dataFim] : cicloDatas(d, melhorDesloc(d));
               const periodo = `${fmtData(ini)} ${t.cicloAte} ${fmtData(fim)}`;
               return (
                 <button key={d} type="button" className="chip chip-ciclo" aria-pressed={cicloAtivo === d}
@@ -352,12 +373,12 @@ export default function Relatorio({ txs, userEmail, privado, t = {}, lang = "pt"
           <div className="field">
             <label>{t.inicio || "Início"}</label>
             <input className="input" type="date" value={dataInicio}
-              onChange={e => { setManIni(e.target.value); setManFim(dataFim); setCicloAtivo(null); setDesloc(0); }} />
+              onChange={e => { setAjustarAoAbrir(false); setManIni(e.target.value); setManFim(dataFim); setCicloAtivo(null); setDesloc(0); }} />
           </div>
           <div className="field">
             <label>{t.fim || "Fim"}</label>
             <input className="input" type="date" value={dataFim}
-              onChange={e => { setManIni(dataInicio); setManFim(e.target.value); setCicloAtivo(null); setDesloc(0); }} />
+              onChange={e => { setAjustarAoAbrir(false); setManIni(dataInicio); setManFim(e.target.value); setCicloAtivo(null); setDesloc(0); }} />
           </div>
           {/* sem lançamentos no período: exportar fica desativado (com a dica no title e ligada à mensagem) */}
           <button className="btn btn-primary" style={{ padding: "10px 18px", gap: 8, minHeight: 44 }}

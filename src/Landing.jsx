@@ -25,6 +25,7 @@ const RECURSOS = [
   { icone: "ph-circle-half", t: "rec5T", d: "rec5D" },
   { icone: "ph-translate", t: "rec6T", d: "rec6D" },
   { icone: "ph-user-circle", t: "rec7T", d: "rec7D" },
+  { icone: "ph-eye-slash", t: "rec8T", d: "rec8D" }, // botão "Ocultar valores" da barra do topo
 ];
 // "Seus dados, protegidos": só afirmações que a Política de Privacidade já faz
 const LGPD = [
@@ -111,7 +112,7 @@ export default function Landing({ onEntrar, onCriarConta, dark, onToggleTheme, l
           <p className="lp-nota">{t.dadosSeguros}</p>
         </div>
 
-        <div className="card-lg card-hover" style={{ display: "grid", gap: 16 }} aria-hidden="true">
+        <div className="card-lg card-hover hero-demo" aria-hidden="true">
           <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12 }}>
             <div>
               <p className="kicker">{t.saldoMes}</p>

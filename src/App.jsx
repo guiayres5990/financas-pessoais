@@ -95,6 +95,9 @@ export default function App() {
   const [ano, setAno] = useState(new Date().getFullYear());
   const [busca, setBusca] = useState("");
   const [txsCarregados, setTxsCarregados] = useState(false); // já chegou a 1ª leitura dos lançamentos
+  const [erroCarga, setErroCarga] = useState(false); // a leitura dos lançamentos falhou
+  const [recarga, setRecarga] = useState(0);          // "Tentar de novo" refaz a leitura
+  const [online, setOnline] = useState(() => (typeof navigator === "undefined" ? true : navigator.onLine !== false));
   const [privado, setPrivado] = useState(false);
   const [confirmDel, setConfirmDel] = useState(null);
   const [form, setForm] = useState({ tipo: "despesa", valor: "", desc: "", cat: "alimentacao", sub: "", data: hoje() });
@@ -203,11 +206,24 @@ export default function App() {
   useEffect(() => onAuthStateChanged(auth, u => { setUser(u); setLoading(false); }), []);
   useEffect(() => { getRedirectResult(auth).catch(() => {}); }, []);
 
+  // Leitura dos lançamentos. Se falhar, mostra o erro de carga (diferente da conta vazia)
+  // e "Tentar de novo" refaz a mesma leitura (recarga + 1). Nada é gravado.
   useEffect(() => {
     if (!user) return;
+    setErroCarga(false);
     const q = query(collection(db, "transacoes"), where("uid","==",user.uid), orderBy("data","desc"));
-    return onSnapshot(q, snap => { setTxs(ordenarLancamentos(snap.docs.map(d => ({ id: d.id, ...d.data() })))); setTxsCarregados(true); });
-  }, [user]);
+    return onSnapshot(q,
+      snap => { setTxs(ordenarLancamentos(snap.docs.map(d => ({ id: d.id, ...d.data() })))); setTxsCarregados(true); setErroCarga(false); },
+      () => setErroCarga(true));
+  }, [user, recarga]);
+
+  // Sem internet: aviso discreto no topo enquanto navigator.onLine for falso
+  useEffect(() => {
+    const mudar = () => setOnline(navigator.onLine);
+    window.addEventListener("online", mudar);
+    window.addEventListener("offline", mudar);
+    return () => { window.removeEventListener("online", mudar); window.removeEventListener("offline", mudar); };
+  }, []);
 
   // Atalhos criados pelo usuário: só where(uid), sem orderBy (ordena aqui no cliente)
   useEffect(() => {
@@ -321,6 +337,7 @@ export default function App() {
     if (!desc) setClassErr(true);
     if (!lido.ok || !desc) return;
     const v = lido.valor;
+    if (!navigator.onLine) { setLancErr(tr.erroSalvar); return; } // sem internet: avisa já e mantém o painel com o que foi digitado
     setSaving(true); setLancErr("");
     const novo = { tipo: form.tipo, valor: v, desc, cat: form.cat, data: form.data, uid: user.uid, criadoEm: new Date() };
     if (sub) novo.sub = sub; // campo opcional
@@ -372,6 +389,7 @@ export default function App() {
     if (nome.length < 1 || nome.length > MAX_SUB) { setSubErr(tr.novoAtalhoErro); return; }
     const existente = atalhosCat.find(a => a.nome.toLowerCase() === nome.toLowerCase());
     if (existente) { setForm(f => ({ ...f, sub: existente.nome })); setDialogSub(false); return; }
+    if (!navigator.onLine) { setSubErr(tr.erroSalvar); return; }
     setSalvandoSub(true); setSubErr("");
     try {
       await addDoc(collection(db, "subcategorias"), { uid: user.uid, cat: form.cat, nome, criadoEm: serverTimestamp() });
@@ -385,11 +403,14 @@ export default function App() {
 
   async function excluirAtalho(a) {
     if (!window.confirm(tr.excluirAtalhoConfirma)) return;
+    // erro aparece no próprio painel (antes era window.alert)
+    if (!navigator.onLine) { setLancErr(tr.erroSalvar); return; }
+    setLancErr("");
     try {
       await deleteDoc(doc(db, "subcategorias", a.id));
       if (form.sub === a.nome) setForm(f => ({ ...f, sub: "" }));
     } catch {
-      window.alert(tr.erroSalvar);
+      setLancErr(tr.erroSalvar);
     }
   }
 
@@ -671,6 +692,8 @@ export default function App() {
 
       <main style={{ minWidth: 0 }} inert={painel ? "" : undefined}>
         {/* barra do topo: só os controles globais (iguais em todas as páginas, para não mudar de altura) */}
+        {/* sem internet: aviso discreto no topo, some ao reconectar */}
+        {!online && <div className="aviso-offline" role="status"><i className="ph ph-wifi-slash" aria-hidden="true" /> {tr.semInternet}</div>}
         <div className="topbar">
           {/* mesmo contêiner do conteúdo: o "Novo lançamento" alinha com a borda direita dos cartões */}
           <div className="topbar-inner">
@@ -699,7 +722,13 @@ export default function App() {
               </div>
             )}
           </PageHeader>
-          {view === "dashboard" && (
+          {/* falha ao carregar os lançamentos: mensagem no lugar do conteúdo (diferente da conta vazia) */}
+          {erroCarga && view !== "perfil" && (
+            <div className="card vazio-card">
+              <Vazio texto={tr.erroCarregar} botao={tr.tentarDeNovo} icone="ph-arrow-clockwise" onBotao={() => setRecarga(r => r + 1)} />
+            </div>
+          )}
+          {!erroCarga && view === "dashboard" && (
             <div style={{ display: "grid", gap: 16 }}>
               <div className="kpi-row">
                 {[
@@ -800,7 +829,7 @@ export default function App() {
             </div>
           )}
 
-          {view === "historico" && (
+          {!erroCarga && view === "historico" && (
             <div style={{ display: "grid", gap: 16 }}>
               {contaVazia ? (
                 <div className="card vazio-card">
@@ -867,7 +896,7 @@ export default function App() {
             />
           )}
 
-          {view === "relatorio" && (
+          {!erroCarga && view === "relatorio" && (
             <Relatorio txs={txs} userEmail={user.email || user.displayName} privado={privado} t={tr} lang={lang} />
           )}
         </div>
