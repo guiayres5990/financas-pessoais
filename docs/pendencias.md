@@ -1,45 +1,58 @@
-# FALC — pendências
+# FALC — pendências, decisões do dono e já prontos
 
-Conferido no código e no `git log` em 26/11/2026. Onde não há certeza, está escrito "a confirmar".
+Conferido no código e no `git log` em 28/11/2026 (último commit de código: `ff202ff`).
 Sempre respeitar a REGRA DE DADOS do `CLAUDE.md` (nada de gravar no Firebase).
 
 ---
 
-## Em andamento
+## Pendentes
 
-- **Testes manuais na conta de teste do dono** (o código está no ar; quem testa é o dono, numa conta de teste — nunca na principal). A confirmar se já foram feitos:
-  - Primeiro acesso (diálogo do apelido) e troca do nome de exibição no Perfil.
-  - Foto de perfil: trocar e remover (deve aparecer no chip e no menu da conta).
-  - Dados opcionais: salvar CPF/nascimento/telefone e apagar um deles (o campo deve sumir de `perfis/{uid}`).
-  - Atalhos: criar, usar no lançamento e excluir.
-  - CSV abrindo certo no Excel (colunas separadas, acentos).
-  - Exclusão de conta: apagar lançamentos, atalhos e perfil, e depois a conta.
+### Para o dono (fora do código)
+- **Link do feedback:** criar o formulário e passar o link para `FEEDBACK_URL` em `src/config.js` (hoje está vazio e o item "Enviar feedback" abre um e-mail para falc.empresa@gmail.com).
+- **Firebase (console):** trocar o "Public-facing name" do projeto para FALC; traduzir/ajustar o e-mail de redefinição de senha para PT; conferir o nome que aparece na tela de permissão do Google.
+- **Teste no celular real** (iPhone e Android): painel Novo lançamento com o teclado aberto, botão "+", lista do Histórico, Relatório e PDF.
+- **Primeira rodada com 3 a 5 pessoas** (amigos e família), usando o "Enviar feedback".
+- **Testes na conta de teste do dono** (nunca na principal): primeiro acesso e apelido; foto de perfil; dados opcionais (apagar um campo e ver sumir de `perfis/{uid}`); atalhos (criar, usar, excluir); salvar pelo painel (fecha e mostra "Lançamento salvo"); CSV no Excel; exclusão de conta.
 
-- **Painel de novo lançamento (teste de interface):** substituiu a página Lançar. Falta o dono testar salvar de verdade numa conta de teste (ao salvar: fecha, mostra "Lançamento salvo" e a página atualiza). Se não gostar, para desfazer: `git revert` do commit "Painel de novo lançamento (teste)" (achar com `git log --oneline --grep "Painel de novo"`).
-
-- **Preencher `FEEDBACK_URL`** em `src/config.js` quando o formulário de feedback existir (hoje o item abre um e-mail).
-- **Categorias de receita:** Despesa e Receita usam a mesma lista de categorias e trocar o tipo no painel não muda a categoria (por isso apareceu "Receita · Alimentação"). Não é bug de código; ter categorias próprias para receita (ex.: Salário, Bolsa, Estágio) é decisão do dono e muda o significado dos dados.
-- **Salvar com rede instável:** o aviso imediato vale quando o aparelho sabe que está offline (`navigator.onLine`). Com "internet que não responde" o Firestore ainda pode deixar "Salvando…" esperando; um tempo-limite foi evitado porque a gravação continua na fila e poderia duplicar se a pessoa salvasse de novo.
-- **Testar o painel num iPhone/Android de verdade:** o teclado virtual não dá para simular aqui; o painel tem rolagem própria e margem para o campo focado, mas falta conferir no aparelho.
-
-## Próximos
-
-- **Firebase App Check** (proteção extra do banco).
+### No código (próximos)
 - **Brecha no aceite da Política:** o botão Google na aba "Entrar" pode criar conta nova sem marcar a caixa de aceite.
-- **Textos que ainda estão só em português** (deveriam existir em PT/EN):
-  - Mensagens de erro do login (`handleAuth` em `src/App.jsx`: "E-mail não encontrado.", "Erro ao autenticar." etc.).
-  - `title="Tema"` do botão de tema na barra do app e o "Total" no centro do gráfico de rosca (`src/App.jsx`).
-  - Relatório/PDF (`src/Relatorio.jsx`): no PDF "RELATÓRIO FINANCEIRO" e os cabeçalhos da tabela ("DESCRIÇÃO" etc.).
+- **Firebase App Check** (proteção extra do banco).
+- **Textos só em português:** mensagens de erro do login (`handleAuth` em `src/App.jsx`), `title="Tema"` do botão de tema, "Total" no centro do donut, e no PDF "RELATÓRIO FINANCEIRO" e cabeçalhos da tabela.
+- **Categorias de receita (decisão):** Despesa e Receita usam a mesma lista e trocar o tipo não muda a categoria (pode aparecer "Receita · Alimentação"). Ter categorias próprias para receita muda o significado dos dados.
+- **Rede instável:** o aviso imediato vale quando o aparelho sabe que está offline (`navigator.onLine`); com "internet que não responde", o Firestore ainda pode deixar "Salvando…" esperando (tempo-limite evitado para não duplicar lançamentos).
+- **Aviso de sem internet** aparece só no app logado (não na Landing nem no login).
 
-## Ideias futuras
+### Ideias futuras
+- Botão "mostrar senha" no login (não existe hoje).
+- Lembrar o último atalho usado por categoria (não existe hoje).
+- Auxiliar financeiro: passo 1 com regras no próprio app, começando por "Dá para gastar por dia" (saldo restante ÷ dias que faltam, tratando saldo zero/negativo e renda irregular); depois, IA opcional.
+- Vídeo tutorial na Landing.
+- Renomear o projeto na Vercel e no GitHub (hoje `financas-pessoais`) para FALC.
+- Domínio próprio.
+- Revisão de advogado: registro da marca FALC e a parte da LGPD sobre crianças e adolescentes.
+- Decidir se o CPF continua como dado opcional no Perfil.
+- Dimensão de educação financeira para estudantes.
 
-- **Dica 'Dá para gastar por dia'** (saldo restante ÷ dias que faltam) como primeira regra do auxiliar financeiro, tratando o caso de saldo zero ou negativo e renda irregular.
-- **Auxiliar financeiro:** primeiro com regras no próprio app (dicas a partir dos lançamentos); depois, IA opcional.
-- **Vídeo tutorial na Landing.**
-- **Renomear o projeto na Vercel e no GitHub** (hoje `financas-pessoais`) para FALC.
-- **Domínio próprio.**
-- **Revisão de advogado:** registro da marca FALC e a parte da LGPD sobre crianças e adolescentes.
-- **Dimensão de educação financeira para estudantes.**
+---
+
+## Decisões do dono
+
+| Decisão | Quando / commit |
+|---|---|
+| Fonte dos títulos: Newsreader no lugar da Fraunces (o "j" e o "f" da Fraunces incomodavam); token único `--font-display` | 28/11/2026 · `ff202ff` |
+| "Plano gratuito" retirado do cartão da conta | 28/11/2026 · `afa50a2` |
+| `--color-neutral-600` do tema escuro em `#958777` para passar WCAG AA (antes `#8A7C6D`) | 28/11/2026 · `afa50a2` |
+| Relatório por ciclo de pagamento, mantendo os atalhos "Dia N" (ciclo até a véspera; abre no ciclo mais recente com lançamentos) | `ce5c75c`, `76e7234` |
+| Cartão "Projeção do mês" removido da Visão geral | `f748a66` |
+| Novo lançamento como painel; aba Lançar removida; dica "use o mesmo texto…" removida | `c4b1dd2` |
+| Lançamento exige atalho OU detalhe | `ea7b528` |
+| App só em português e inglês | `fbb21e8` |
+| Rodapé da Landing só com o essencial (idioma e tema só no topo) | `9090169` |
+| Menores de 18 podem usar (menores de 12 com conta criada e acompanhada por responsável) | — |
+| CPF, telefone, nascimento e foto opcionais; foto sem Firebase Storage | — |
+| Sem simulador, sem atalhos prontos, sem seletor de idioma na Política, sem destaque no "Legal", sem nome pessoal na Política, sem etiqueta "Grátis · sem cartão" | — |
+| Textos da Landing sobre dados só repetem o que a Política afirma | — |
+| Não mudar cores, fontes ou logo sem o dono pedir | — |
 
 ---
 
@@ -47,24 +60,22 @@ Sempre respeitar a REGRA DE DADOS do `CLAUDE.md` (nada de gravar no Firebase).
 
 | Item | Commit |
 |---|---|
-| Landing em blocos e login em 2 colunas com falcão vertical e a frase "Veja seu dinheiro com olhos de falcão." | `071da5d` |
-| Menu da conta sem destaque no item "Legal" | `8254e44` |
-| Cabeçalho da Política sem seletor de idioma e com "Voltar" maior | `65baaaf` |
-| Letra dos títulos (Fraunces com opsz fixo e WONK desligado) | `c294d85` |
-| Novo subtítulo e nova linha abaixo dos botões do hero; etiqueta "Grátis · sem cartão" removida | `c294d85` |
-| Rodapé da Landing só com o essencial; sombra e elevação nos cartões (`.card-hover`) | `9090169` |
-| Arquivos sem uso removidos (`instalar.bat`, `atualizar.bat`, `Relatorio.jsx` da raiz, `src/App.css`) | `d9856f5` |
-| Cópia das regras v4 em `firestore.rules`; conferido que os campos do app batem com elas | `d9856f5` |
-| App só em português e inglês; gráfico de 6 meses com tooltip, saldo e mês atual | `fbb21e8` |
-| Visão geral sem "Projeção do mês"; categorias (60%) e gráfico de 6 meses (40%) na mesma linha | 27/11/2026 |
-| Telas vazias: boas-vindas na Visão geral, mês vazio, Histórico vazio, busca sem resultado e Relatório vazio | 28/11/2026 |
-| Acabamento: atalhos do Relatório explicados, painel com Salvar primário, login sem frase e compacto, plural certo, contêiner centralizado, títulos de cartão, Histórico | 28/11/2026 |
-| Histórico com rodapé só de contagem; ordem data/criadoEm desc em todas as listas; logo leva à Visão geral; foco só no teclado; atalhos do Relatório até a véspera, datas locais e aviso de data invertida | 28/11/2026 |
-| Relatório: setas entre ciclos (até o 1º lançamento e até o ciclo de hoje, "em andamento") e dia de pagamento lembrado no navegador | 28/11/2026 |
-| Relatório: atalho selecionado, setas, campos e "Período:" sempre com o mesmo intervalo (fonte única `cicloDatas`) | 28/11/2026 |
-| Passada de qualidade no celular (375/320) e no tema escuro: lista em blocos, menu em linha própria, toque de 44px, campos de 16px, placeholders e textos com contraste AA, `color-scheme`, tema sem piscar | 28/11/2026 |
-| `--color-neutral-600` do escuro ajustado para `#958777` para passar WCAG AA (decisão do dono, 28/11/2026) | 28/11/2026 |
-| Rótulo "Plano gratuito" retirado do cartão da conta (decisão do dono, 28/11/2026) | 28/11/2026 |
-| Fechamento do frontend: card "Veja" sem projeção e 8º recurso "Ocultar valores"; Relatório abre no ciclo útil; erro de carga com "Tentar de novo"; aviso sem internet; salvar offline avisa na hora; feedback no menu; data vazia do Perfil e card do hero | 28/11/2026 |
-| Fonte dos títulos: Newsreader no lugar da Fraunces (decisão do dono: o "j" e o "f" incomodavam); token `--font-display`, só latin, `text-wrap: balance`, algarismos de linha nos valores. Para voltar: `git revert` deste commit (Fraunces no `afa50a2`) | 28/11/2026 |
-| Bug do valor: "1.000,50" virava R$ 1,00. Agora `parseValor` lê o valor, mostra a prévia e recusa entradas inválidas (lançamentos antigos gravados errado não foram mexidos: o dono apaga e recria) | `c1b79f1` |
+| Landing em blocos; login em 2 colunas com falcão e a frase de efeito | `071da5d` |
+| Menu da conta sem destaque no "Legal"; Política sem seletor de idioma e com "Voltar" maior | `8254e44`, `65baaaf` |
+| Rodapé da Landing só com o essencial; sombra e elevação nos cartões | `9090169` |
+| Arquivos sem uso removidos; cópia das regras v4 em `firestore.rules` | `d9856f5` |
+| Leitura de valor (`parseValor`): "1.000,50" certo, entradas inválidas recusadas, `npm run test:valor` | `c1b79f1` |
+| Bloco único de classificação ("Do que foi esse lançamento?") | `ea7b528` |
+| Cabeçalho padrão `PageHeader` alinhado aos cartões | `df59ca5` |
+| Painel de novo lançamento | `c4b1dd2` |
+| Só PT e EN; gráfico de 6 meses com tooltip, saldo e mês atual | `fbb21e8` |
+| Visão geral sem Projeção; categorias e gráfico lado a lado | `f748a66` |
+| Telas vazias (boas-vindas, mês vazio, Histórico, busca, Relatório) | `e531972` |
+| Acabamento (Relatório, painel, login, plural, contêiner, títulos de cartão, Histórico) | `8310e97` |
+| Ordem das listas (data e `criadoEm`), ciclo até a véspera, datas locais, logo para a Visão geral, foco só no teclado | `ce5c75c` |
+| Relatório: setas entre ciclos e dia de pagamento em `falc:diaPagamento` | `3386168` |
+| Relatório: atalho, setas, campos e "Período:" com o mesmo intervalo | `6552009` |
+| Passada de qualidade no celular (375/320) e no tema escuro | `9dee261` |
+| Fechamento: card "Veja" sem projeção, 8º recurso, Relatório no ciclo útil, erro de carga, aviso offline, salvar offline, feedback no menu | `76e7234` |
+| `--color-neutral-600` do escuro AA; "Plano gratuito" retirado | `afa50a2` |
+| **Troca da fonte dos títulos para Newsreader** (`@fontsource-variable/newsreader`, só latin com opsz, peso 500, `font-optical-sizing: auto`, `letter-spacing -0.01em`, token único `--font-display`, `lining-nums` nos valores). Pedida como pendente, mas já está feita e conferida no código. Para voltar: `git revert ff202ff` | `ff202ff` |
