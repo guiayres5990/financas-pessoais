@@ -18,17 +18,10 @@ import { BoasVindas, Vazio } from "./Vazios";
 import { ordenarLancamentos, isoLocal } from "./ordenar";
 import { MAX_SUB } from "./subcategorias";
 import { parseValor } from "./parseValor";
+import { CATS_BASE, CAT_PADRAO, catsDoTipo, catValidaNoTipo, infoCategoria } from "./categorias";
 import { T, LANGS, idiomaInicial, normalizarIdioma, qtdLanc } from "./i18n";
 
-export const CATS_BASE = [
-  { id: "moradia",     cor: "var(--cat-moradia)" },
-  { id: "alimentacao", cor: "var(--cat-alimentacao)" },
-  { id: "transporte",  cor: "var(--cat-transporte)" },
-  { id: "lazer",       cor: "var(--cat-lazer)" },
-  { id: "saude",       cor: "var(--cat-saude)" },
-  { id: "educacao",    cor: "var(--cat-educacao)" },
-  { id: "outros",      cor: "var(--cat-outros)" },
-];
+export { CATS_BASE }; // a lista mora em ./categorias (despesas e receitas)
 
 const MESES = {
   pt: ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"],
@@ -148,8 +141,10 @@ export default function App() {
 
   // traduções e categorias derivadas do idioma
   const tr = T[lang] || T["pt"];
+  // CATS = despesas (gráfico "Despesas por categoria"); catsForm = lista do tipo escolhido no painel.
+  // getCat serve para qualquer lançamento: despesa, receita, categoria antiga ou desconhecida (cor neutra).
   const CATS = CATS_BASE.map(c => ({ ...c, label: tr[c.id] || c.id }));
-  const getCat = id => CATS.find(c => c.id === id) || CATS[CATS.length - 1];
+  const getCat = id => infoCategoria(id, tr);
 
   const VIEWS = !tr ? [] : [
     ["dashboard", tr.dashboard, "ph ph-chart-donut",  tr.dashDesc],
@@ -270,6 +265,7 @@ export default function App() {
 
   // Atalhos da categoria escolhida: prontos (código) + criados pelo usuário (banco)
   // Atalhos da categoria escolhida: só os criados pelo próprio usuário (coleção "subcategorias")
+  const catsForm = catsDoTipo(form.tipo).map(c => ({ ...c, label: tr[c.id] || c.id }));
   const atalhosCat = subsUser.filter(s => s.cat === form.cat).map(s => ({ nome: s.nome, id: s.id }));
   // Etiqueta do atalho só quando ela acrescenta algo à descrição
   const mostraSub = tx => tx.sub && tx.sub.trim().toLowerCase() !== String(tx.desc || "").trim().toLowerCase();
@@ -339,8 +335,10 @@ export default function App() {
     const v = lido.valor;
     if (!navigator.onLine) { setLancErr(tr.erroSalvar); return; } // sem internet: avisa já e mantém o painel com o que foi digitado
     setSaving(true); setLancErr("");
-    const novo = { tipo: form.tipo, valor: v, desc, cat: form.cat, data: form.data, uid: user.uid, criadoEm: new Date() };
-    if (sub) novo.sub = sub; // campo opcional
+    // trava extra: nunca grava categoria de um tipo no outro (receita só com categoria de receita)
+    const catOk = catValidaNoTipo(form.cat, form.tipo);
+    const novo = { tipo: form.tipo, valor: v, desc, cat: catOk ? form.cat : CAT_PADRAO[form.tipo], data: form.data, uid: user.uid, criadoEm: new Date() };
+    if (sub && catOk) novo.sub = sub; // campo opcional (o atalho pertence à categoria escolhida)
     try {
       await addDoc(collection(db, "transacoes"), novo);
       setForm(f => ({ ...f, valor: "", desc: "", sub: "" }));
@@ -382,6 +380,12 @@ export default function App() {
 
   function mudarCategoria(cat) {
     setForm(f => ({ ...f, cat, sub: "" }));
+  }
+
+  // Despesa <-> Receita: a lista de categorias troca, a categoria volta para a padrão do tipo
+  // e o atalho escolhido sai (atalhos são da categoria). Nunca sobra categoria de um tipo no outro.
+  function mudarTipo(tipo) {
+    setForm(f => (f.tipo === tipo ? f : { ...f, tipo, cat: CAT_PADRAO[tipo], sub: "" }));
   }
 
   async function salvarAtalho() {
@@ -916,7 +920,7 @@ export default function App() {
           <div className="painel-form">
             <div className="seg">
               {[["despesa", tr.despesa, "ph ph-arrow-down-left"], ["receita", tr.receita, "ph ph-arrow-up-right"]].map(([tp, l, ic]) => (
-                <button key={tp} className="seg-opt" aria-pressed={form.tipo === tp} onClick={() => setForm(f => ({ ...f, tipo: tp }))}>
+                <button key={tp} className="seg-opt" aria-pressed={form.tipo === tp} onClick={() => mudarTipo(tp)}>
                   <i className={ic} style={{ fontSize: 15 }} /> {l}
                 </button>
               ))}
@@ -936,8 +940,8 @@ export default function App() {
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
               <div className="field">
                 <label>{tr.categoria}</label>
-                <select className="input" value={form.cat} onChange={e => mudarCategoria(e.target.value)}>
-                  {CATS.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
+                <select className="input" value={catValidaNoTipo(form.cat, form.tipo) ? form.cat : CAT_PADRAO[form.tipo]} onChange={e => mudarCategoria(e.target.value)}>
+                  {catsForm.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
                 </select>
               </div>
               <div className="field">

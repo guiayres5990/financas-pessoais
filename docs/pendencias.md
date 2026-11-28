@@ -1,6 +1,6 @@
 # FALC — pendências, decisões do dono e já prontos
 
-Conferido no código e no `git log` em 28/11/2026 (último commit de código: `ff202ff`).
+Conferido no código e no `git log` em 28/11/2026 (último commit de código: "Categorias próprias para receita").
 Sempre respeitar a REGRA DE DADOS do `CLAUDE.md` (nada de gravar no Firebase).
 
 ---
@@ -18,7 +18,6 @@ Sempre respeitar a REGRA DE DADOS do `CLAUDE.md` (nada de gravar no Firebase).
 - **Brecha no aceite da Política:** o botão Google na aba "Entrar" pode criar conta nova sem marcar a caixa de aceite.
 - **Firebase App Check** (proteção extra do banco).
 - **Textos só em português:** mensagens de erro do login (`handleAuth` em `src/App.jsx`), `title="Tema"` do botão de tema, "Total" no centro do donut, e no PDF "RELATÓRIO FINANCEIRO" e cabeçalhos da tabela.
-- **Categorias de receita (decisão):** Despesa e Receita usam a mesma lista e trocar o tipo não muda a categoria (pode aparecer "Receita · Alimentação"). Ter categorias próprias para receita muda o significado dos dados.
 - **Rede instável:** o aviso imediato vale quando o aparelho sabe que está offline (`navigator.onLine`); com "internet que não responde", o Firestore ainda pode deixar "Salvando…" esperando (tempo-limite evitado para não duplicar lançamentos).
 - **Aviso de sem internet** aparece só no app logado (não na Landing nem no login).
 
@@ -30,7 +29,6 @@ Sempre respeitar a REGRA DE DADOS do `CLAUDE.md` (nada de gravar no Firebase).
 - Renomear o projeto na Vercel e no GitHub (hoje `financas-pessoais`) para FALC.
 - Domínio próprio.
 - Revisão de advogado: registro da marca FALC e a parte da LGPD sobre crianças e adolescentes.
-- Decidir se o CPF continua como dado opcional no Perfil.
 - Dimensão de educação financeira para estudantes.
 
 ---
@@ -39,6 +37,8 @@ Sempre respeitar a REGRA DE DADOS do `CLAUDE.md` (nada de gravar no Firebase).
 
 | Decisão | Quando / commit |
 |---|---|
+| Categorias próprias para receita: Mesada, Salário, Renda extra, Presente, Rendimentos, Outros (chaves novas; lançamentos antigos não são migrados) | 28/11/2026 · "Categorias próprias para receita" |
+| CPF continua opcional no Perfil, mesmo sem função no app (não mexer) | 28/11/2026 |
 | Fonte dos títulos: Newsreader no lugar da Fraunces (o "j" e o "f" da Fraunces incomodavam); token único `--font-display` | 28/11/2026 · `ff202ff` |
 | "Plano gratuito" retirado do cartão da conta | 28/11/2026 · `afa50a2` |
 | `--color-neutral-600` do tema escuro em `#958777` para passar WCAG AA (antes `#8A7C6D`) | 28/11/2026 · `afa50a2` |
@@ -79,3 +79,4 @@ Sempre respeitar a REGRA DE DADOS do `CLAUDE.md` (nada de gravar no Firebase).
 | Fechamento: card "Veja" sem projeção, 8º recurso, Relatório no ciclo útil, erro de carga, aviso offline, salvar offline, feedback no menu | `76e7234` |
 | `--color-neutral-600` do escuro AA; "Plano gratuito" retirado | `afa50a2` |
 | **Troca da fonte dos títulos para Newsreader** (`@fontsource-variable/newsreader`, só latin com opsz, peso 500, `font-optical-sizing: auto`, `letter-spacing -0.01em`, token único `--font-display`, `lining-nums` nos valores). Motivo: o "j" e o "f" da Fraunces incomodavam o dono. Conferido no código e no git log: nenhuma referência à Fraunces em `src/`, `index.html` ou `package.json`. Para voltar: `git revert ff202ff` | `ff202ff` |
+| **Categorias próprias para receita** (`src/categorias.js`): Mesada, Salário, Renda extra, Presente, Rendimentos, Outros (PT/EN), cores = apelidos das cores de categoria já existentes. No painel, trocar Despesa/Receita troca a lista, volta a categoria para a padrão do tipo (Alimentação / Mesada) e limpa o atalho; trava extra ao salvar. Receita antiga com categoria de despesa continua com o rótulo e a cor dela; chave desconhecida mostra o texto guardado em cor neutra (Histórico, busca, Relatório, PDF, CSV). "Outros" de receita é a chave `outros_receita`. Sem migração e sem mudar regras (a v4 só limita `cat` a 30 caracteres) | "Categorias próprias para receita" |

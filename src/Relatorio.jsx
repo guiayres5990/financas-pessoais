@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import jsPDF from "jspdf";
-import { CATS_BASE, fmt } from "./App";
+import { fmt } from "./App";
+import { CATS_BASE, infoCategoria } from "./categorias";
 import { Vazio } from "./Vazios";
 import { qtdLanc } from "./i18n";
 import { ordenarLancamentos, isoLocal } from "./ordenar";
@@ -145,18 +146,8 @@ export default function Relatorio({ txs, userEmail, privado, t = {}, lang = "pt"
   }
   const cicloEmAndamento = !!cicloAtivo && dataInicio <= hojeIso && hojeIso <= dataFim;
 
-  const catLabel = id => {
-    const labels = {
-      moradia: t.moradia || "Moradia",
-      alimentacao: t.alimentacao || "Alimentação",
-      transporte: t.transporte || "Transporte",
-      lazer: t.lazer || "Lazer",
-      saude: t.saude || "Saúde",
-      educacao: t.educacao || "Educação",
-      outros: t.outros || "Outros"
-    };
-    return labels[id] || id;
-  };
+  // rótulo de qualquer categoria (despesa, receita, antiga ou desconhecida), no idioma atual
+  const catLabel = id => infoCategoria(id, t).label;
 
   async function gerarPDF() {
     if (!txPeriodo.length) {
@@ -308,7 +299,7 @@ export default function Relatorio({ txs, userEmail, privado, t = {}, lang = "pt"
       pdf.setFont("helvetica", "normal");
       const corta = (txt, max) => (txt.length > max ? txt.slice(0, max - 3) + "..." : txt);
       pdf.text(corta(tx.desc, 26), M + 2, y + 1);
-      pdf.text(catLabel(tx.cat), M + 54, y + 1);
+      pdf.text(corta(catLabel(tx.cat), 18), M + 54, y + 1); // categoria desconhecida longa não invade a coluna ao lado
       pdf.text(corta(tx.sub || "-", 20), M + 84, y + 1);
       pdf.text(new Date(tx.data + "T12:00:00").toLocaleDateString("pt-BR"), M + 122, y + 1);
       const val = (tx.tipo === "receita" ? "+" : "-") + m(tx.valor);

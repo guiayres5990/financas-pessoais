@@ -50,6 +50,14 @@
   --cat-educacao: #A68AA8;
   --cat-outros: #968878;
 
+  /* receitas: só apelidos das cores acima (nenhuma cor nova; valem nos dois temas) */
+  --cat-mesada: var(--cat-transporte);
+  --cat-salario: var(--cat-saude);
+  --cat-renda-extra: var(--cat-lazer);
+  --cat-presente: var(--cat-educacao);
+  --cat-rendimentos: var(--cat-moradia);
+  --cat-outros-receita: var(--cat-outros);
+
   --font-display: "Newsreader Variable", Georgia, serif; /* única fonte de títulos (src/fontes.css) */
   --font-heading: "DM Sans", system-ui, sans-serif;
   --font-body: "DM Sans", system-ui, sans-serif;

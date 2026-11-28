@@ -34,6 +34,7 @@ Dono: Guizera (19, Administração na FGV, São Paulo). Ele está aprendendo: ex
 | `src/PainelLancamento.jsx` | "Casca" do painel Novo lançamento (foco preso, Esc, "Descartar o lançamento?") |
 | `src/Relatorio.jsx` | Relatório por ciclo de pagamento (`cicloDatas`, setas, `falc:diaPagamento`) e PDF |
 | `src/PageHeader.jsx` · `src/Vazios.jsx` | Cabeçalho das páginas · telas vazias (`BoasVindas`, `Vazio`) |
+| `src/categorias.js` | Categorias: `CATS_BASE` (despesas), `CATS_RECEITA`, `CAT_PADRAO`, `catsDoTipo`, `infoCategoria` (rótulo/cor; desconhecida = neutra) |
 | `src/parseValor.js` · `src/ordenar.js` | Leitura de valor (`1.000,50`) · ordem das listas e `isoLocal` (data local) |
 | `src/theme.css` · `src/fontes.css` | Tokens e todos os estilos · `@font-face` da Newsreader |
 | `src/i18n.js` | Textos PT/EN, `qtdLanc`, `idiomaInicial` |
@@ -47,12 +48,13 @@ Dono: Guizera (19, Administração na FGV, São Paulo). Ele está aprendendo: ex
 - Todo valor em dinheiro passa por `parseValor(texto, lang)`; contagens por `qtdLanc`; datas de hoje por `isoLocal()` (nunca `toISOString`); listas por `ordenarLancamentos`.
 - Relatório: `cicloDatas(dia, k)` é a fonte única do ciclo (dia N do mês anterior até a véspera do dia N).
 - Celular: toque de 44px e campos de 16px até 900px; lista em blocos e menu em linha própria até 600px. Contraste AA nos dois temas; foco só em `:focus-visible`.
-- `perfis/{uid}` sempre com `setDoc` sem merge; `subcategorias` sem `orderBy`; usar `CATS_BASE`; PDF sem html2canvas e sem "−".
+- `perfis/{uid}` sempre com `setDoc` sem merge; `subcategorias` sem `orderBy`; categorias só por `src/categorias.js` (`cat` guarda a chave interna, nunca o texto traduzido; não renomear chaves; nada de migrar lançamentos antigos); PDF sem html2canvas e sem "−".
 
 ## Decisões do dono (resumo; lista completa em `docs/pendencias.md`)
 
 - Fonte dos títulos: Newsreader (o "j" e o "f" da Fraunces incomodavam), 28/11/2026.
 - `--color-neutral-600` do escuro em `#958777` (WCAG AA), 28/11/2026. "Plano gratuito" retirado do cartão da conta, 28/11/2026.
+- Categorias próprias para receita (Mesada, Salário, Renda extra, Presente, Rendimentos, Outros), 28/11/2026. CPF continua opcional no Perfil, mesmo sem função no app, 28/11/2026.
 - Relatório por ciclo de pagamento, mantendo os atalhos "Dia N". Cartão "Projeção do mês" removido.
 - Novo lançamento é um painel (aba Lançar removida). Lançamento exige atalho OU detalhe.
 - Menores de 18 podem usar (menores de 12 com responsável). CPF, telefone, nascimento e foto opcionais (foto sem Storage).
@@ -63,7 +65,7 @@ Dono: Guizera (19, Administração na FGV, São Paulo). Ele está aprendendo: ex
 - Dono: criar o formulário de feedback e passar o link para `FEEDBACK_URL`.
 - Dono, no Firebase: "Public-facing name" = FALC, e-mail de redefinição de senha em PT, nome na tela de permissão do Google.
 - Testar em celular real e fazer a primeira rodada com 3 a 5 pessoas.
-- Brecha do aceite da Política no botão Google da aba "Entrar"; App Check; textos de erro do login e do PDF só em PT; categorias de receita (decisão).
+- Brecha do aceite da Política no botão Google da aba "Entrar"; App Check; textos de erro do login e do PDF só em PT.
 
 ## Manutenção deste arquivo
 
