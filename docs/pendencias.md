@@ -1,6 +1,6 @@
 # FALC — pendências, decisões do dono e já prontos
 
-Conferido no código e no `git log` em 28/11/2026 (último commit de código: "Categorias próprias para receita").
+Conferido no código e no `git log` em 28/11/2026 (último commit de código: "Receita sem classificação obrigatória").
 Sempre respeitar a REGRA DE DADOS do `CLAUDE.md` (nada de gravar no Firebase).
 
 ---
@@ -37,6 +37,7 @@ Sempre respeitar a REGRA DE DADOS do `CLAUDE.md` (nada de gravar no Firebase).
 
 | Decisão | Quando / commit |
 |---|---|
+| Classificação (atalho OU detalhe) obrigatória só em despesa; em receita é opcional e, sem nenhum dos dois, `desc` = nome da categoria no idioma atual (o banco exige `desc` preenchida). Ao trocar para Despesa a categoria volta sempre para Alimentação | 28/11/2026 · "Receita sem classificação obrigatória" |
 | Categorias próprias para receita: Mesada, Salário, Renda extra, Presente, Rendimentos, Outros (chaves novas; lançamentos antigos não são migrados) | 28/11/2026 · "Categorias próprias para receita" |
 | CPF continua opcional no Perfil, mesmo sem função no app (não mexer) | 28/11/2026 |
 | Fonte dos títulos: Newsreader no lugar da Fraunces (o "j" e o "f" da Fraunces incomodavam); token único `--font-display` | 28/11/2026 · `ff202ff` |
@@ -45,7 +46,7 @@ Sempre respeitar a REGRA DE DADOS do `CLAUDE.md` (nada de gravar no Firebase).
 | Relatório por ciclo de pagamento, mantendo os atalhos "Dia N" (ciclo até a véspera; abre no ciclo mais recente com lançamentos) | `ce5c75c`, `76e7234` |
 | Cartão "Projeção do mês" removido da Visão geral | `f748a66` |
 | Novo lançamento como painel; aba Lançar removida; dica "use o mesmo texto…" removida | `c4b1dd2` |
-| Lançamento exige atalho OU detalhe | `ea7b528` |
+| Lançamento exige atalho OU detalhe (desde 28/11/2026, só em despesa) | `ea7b528` |
 | App só em português e inglês | `fbb21e8` |
 | Rodapé da Landing só com o essencial (idioma e tema só no topo) | `9090169` |
 | Menores de 18 podem usar (menores de 12 com conta criada e acompanhada por responsável) | — |
@@ -80,3 +81,4 @@ Sempre respeitar a REGRA DE DADOS do `CLAUDE.md` (nada de gravar no Firebase).
 | `--color-neutral-600` do escuro AA; "Plano gratuito" retirado | `afa50a2` |
 | **Troca da fonte dos títulos para Newsreader** (`@fontsource-variable/newsreader`, só latin com opsz, peso 500, `font-optical-sizing: auto`, `letter-spacing -0.01em`, token único `--font-display`, `lining-nums` nos valores). Motivo: o "j" e o "f" da Fraunces incomodavam o dono. Conferido no código e no git log: nenhuma referência à Fraunces em `src/`, `index.html` ou `package.json`. Para voltar: `git revert ff202ff` | `ff202ff` |
 | **Categorias próprias para receita** (`src/categorias.js`): Mesada, Salário, Renda extra, Presente, Rendimentos, Outros (PT/EN), cores = apelidos das cores de categoria já existentes. No painel, trocar Despesa/Receita troca a lista, volta a categoria para a padrão do tipo (Alimentação / Mesada) e limpa o atalho; trava extra ao salvar. Receita antiga com categoria de despesa continua com o rótulo e a cor dela; chave desconhecida mostra o texto guardado em cor neutra (Histórico, busca, Relatório, PDF, CSV). "Outros" de receita é a chave `outros_receita`. Sem migração e sem mudar regras (a v4 só limita `cat` a 30 caracteres) | "Categorias próprias para receita" |
+| **Receita sem classificação obrigatória**: em Receita o bloco vira "Detalhe (opcional)" / "Detail (optional)" com a ajuda "Escolha um atalho ou escreva um detalhe, se quiser." e exemplo "Ex.: estágio de novembro"; salvar nunca é bloqueado e nenhum erro de classificação aparece. Sem atalho nem detalhe, `desc` = nome da categoria no idioma atual (fica gravado assim; trocar o idioma depois não muda esse texto). Despesa sem mudança. Atalhos de receita continuam só os criados pelo usuário. Sem mudar regras | "{T}" |

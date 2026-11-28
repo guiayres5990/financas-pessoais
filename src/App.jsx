@@ -327,17 +327,21 @@ export default function App() {
   async function addTx() {
     const lido = parseValor(form.valor, lang); // nunca grava se a leitura der erro
     const sub = form.sub.trim().slice(0, MAX_SUB);
-    const desc = form.desc.trim() || sub; // detalhe vazio: grava o nome do atalho (o banco exige desc)
-    // mesma regra de antes (valor válido + atalho OU detalhe); agora os dois avisos aparecem juntos
+    // trava extra: nunca grava categoria de um tipo no outro (receita só com categoria de receita)
+    const catOk = catValidaNoTipo(form.cat, form.tipo);
+    const cat = catOk ? form.cat : CAT_PADRAO[form.tipo];
+    // Despesa: atalho OU detalhe é obrigatório (decisão do dono).
+    // Receita: os dois são opcionais; sem nenhum, desc vira o nome da categoria no idioma atual
+    // (ex.: "Mesada"), porque o banco exige desc preenchida e as listas nunca mostram descrição vazia.
+    const receita = form.tipo === "receita";
+    const desc = form.desc.trim() || sub || (receita ? infoCategoria(cat, tr).label : "");
     if (!lido.ok) setValorErr(msgValor(lido.erro));
     if (!desc) setClassErr(true);
     if (!lido.ok || !desc) return;
     const v = lido.valor;
     if (!navigator.onLine) { setLancErr(tr.erroSalvar); return; } // sem internet: avisa já e mantém o painel com o que foi digitado
     setSaving(true); setLancErr("");
-    // trava extra: nunca grava categoria de um tipo no outro (receita só com categoria de receita)
-    const catOk = catValidaNoTipo(form.cat, form.tipo);
-    const novo = { tipo: form.tipo, valor: v, desc, cat: catOk ? form.cat : CAT_PADRAO[form.tipo], data: form.data, uid: user.uid, criadoEm: new Date() };
+    const novo = { tipo: form.tipo, valor: v, desc, cat, data: form.data, uid: user.uid, criadoEm: new Date() };
     if (sub && catOk) novo.sub = sub; // campo opcional (o atalho pertence à categoria escolhida)
     try {
       await addDoc(collection(db, "transacoes"), novo);
@@ -386,6 +390,7 @@ export default function App() {
   // e o atalho escolhido sai (atalhos são da categoria). Nunca sobra categoria de um tipo no outro.
   function mudarTipo(tipo) {
     setForm(f => (f.tipo === tipo ? f : { ...f, tipo, cat: CAT_PADRAO[tipo], sub: "" }));
+    setClassErr(false); // o aviso de classificação é só da despesa
   }
 
   async function salvarAtalho() {
@@ -949,12 +954,14 @@ export default function App() {
                 <input className="input" type="date" value={form.data} onChange={e => setForm(f => ({ ...f, data: e.target.value }))} />
               </div>
             </div>
-            {/* Classificação: obrigatório escolher um atalho OU escrever um detalhe.
-                A dica fica neutra; só vira erro (coral) depois de tentar salvar sem nenhum dos dois. */}
+            {/* Classificação. Despesa: obrigatório escolher um atalho OU escrever um detalhe; a dica fica
+                neutra e só vira erro (coral) depois de tentar salvar sem nenhum dos dois.
+                Receita: opcional (a categoria já diz de onde veio o dinheiro); nunca mostra erro. */}
             <fieldset className="lanc-classe" aria-describedby="lanc-classe-dica">
-              <legend className="lanc-classe-titulo">{tr.classeTitulo}</legend>
-              <p id="lanc-classe-dica" className={"lanc-classe-dica" + (classErr ? " lanc-classe-erro" : "")} aria-live="polite">
-                {classErr && <i className="ph ph-warning-circle" aria-hidden="true" />}{tr.classeDica}
+              <legend className="lanc-classe-titulo">{form.tipo === "receita" ? tr.classeTituloReceita : tr.classeTitulo}</legend>
+              <p id="lanc-classe-dica" className={"lanc-classe-dica" + (classErr && form.tipo === "despesa" ? " lanc-classe-erro" : "")} aria-live="polite">
+                {classErr && form.tipo === "despesa" && <i className="ph ph-warning-circle" aria-hidden="true" />}
+                {form.tipo === "receita" ? tr.classeDicaReceita : tr.classeDica}
               </p>
               <span id="lanc-atalho-rotulo" className="lanc-classe-rotulo">{tr.atalhosLabel}</span>
               <div className="chips" role="group" aria-labelledby="lanc-atalho-rotulo">
@@ -974,8 +981,8 @@ export default function App() {
               </div>
               <div className="lanc-classe-ou" aria-hidden="true"><div /><span>{tr.ou}</span><div /></div>
               <label htmlFor="lanc-detalhe" className="lanc-classe-rotulo">{tr.detalheLabel}</label>
-              <input id="lanc-detalhe" className="input" placeholder={tr.detalheExemplo} value={form.desc} maxLength={120}
-                aria-invalid={classErr} aria-describedby="lanc-classe-dica"
+              <input id="lanc-detalhe" className="input" placeholder={form.tipo === "receita" ? tr.detalheExemploReceita : tr.detalheExemplo} value={form.desc} maxLength={120}
+                aria-invalid={classErr && form.tipo === "despesa"} aria-describedby="lanc-classe-dica"
                 onChange={e => { setLancErr(""); setForm(f => ({ ...f, desc: e.target.value })); }} />
             </fieldset>
             {lancErr && <p style={{ margin: 0, fontSize: 13, color: "var(--color-negative)" }}>{lancErr}</p>}

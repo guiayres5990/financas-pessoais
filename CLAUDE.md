@@ -56,7 +56,7 @@ Dono: Guizera (19, Administração na FGV, São Paulo). Ele está aprendendo: ex
 - `--color-neutral-600` do escuro em `#958777` (WCAG AA), 28/11/2026. "Plano gratuito" retirado do cartão da conta, 28/11/2026.
 - Categorias próprias para receita (Mesada, Salário, Renda extra, Presente, Rendimentos, Outros), 28/11/2026. CPF continua opcional no Perfil, mesmo sem função no app, 28/11/2026.
 - Relatório por ciclo de pagamento, mantendo os atalhos "Dia N". Cartão "Projeção do mês" removido.
-- Novo lançamento é um painel (aba Lançar removida). Lançamento exige atalho OU detalhe.
+- Novo lançamento é um painel (aba Lançar removida). **Despesa** exige atalho OU detalhe; em **receita** os dois são opcionais e, vazios, `desc` vira o nome da categoria no idioma atual (ex.: "Mesada"), 28/11/2026. Ao trocar para Despesa a categoria volta sempre para Alimentação.
 - Menores de 18 podem usar (menores de 12 com responsável). CPF, telefone, nascimento e foto opcionais (foto sem Storage).
 - Sem simulador, sem atalhos prontos, sem espanhol, sem seletor de idioma na Política, sem nome pessoal na Política; textos da Landing só repetem o que a Política afirma.
 
