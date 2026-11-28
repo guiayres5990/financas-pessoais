@@ -1,5 +1,5 @@
 /* FALC — identidade: café, creme, bege e coral suave.
-   Fontes: Fraunces (títulos) + DM Sans (texto). */
+   Fontes: Newsreader (títulos, --font-display) + DM Sans (texto). */
 :root {
   --color-bg: #15100D;
   --color-surface: #201813;
@@ -50,7 +50,7 @@
   --cat-educacao: #A68AA8;
   --cat-outros: #968878;
 
-  --font-display: "Fraunces", Georgia, serif;
+  --font-display: "Newsreader Variable", Georgia, serif; /* única fonte de títulos (src/fontes.css) */
   --font-heading: "DM Sans", system-ui, sans-serif;
   --font-body: "DM Sans", system-ui, sans-serif;
 
@@ -125,14 +125,15 @@ body {
   margin: 0; background: var(--color-bg); color: var(--color-text);
   font-family: var(--font-body); font-size: 15px; line-height: 1.55;
 }
-/* Títulos em Fraunces: tamanho óptico fixo (36) e eixos SOFT/WONK em 0, para a letra não virar
-   o desenho "display" com curvas exageradas nos tamanhos grandes. Vale para h1–h5 e para a frase do login. */
+/* Títulos em Newsreader: peso 500, tamanho óptico automático (o navegador escolhe o opsz pelo
+   tamanho do texto) e algarismos alinhados à linha de base (sem números "antigos").
+   Vale para h1–h5, a frase do login e todo texto com var(--font-display). */
 h1, h2, h3, h4, h5, .auth-frase {
   font-family: var(--font-display); font-weight: 500;
-  font-optical-sizing: none;
-  font-variation-settings: "opsz" 36, "SOFT" 0, "WONK" 0;
-  font-variant-ligatures: none;
+  font-optical-sizing: auto;
+  font-variant-numeric: lining-nums;
   letter-spacing: -0.01em;
+  text-wrap: balance; /* linhas equilibradas: sem palavra sozinha na última linha (ex.: "falcão.") */
 }
 h1, h2, h3, h4, h5 { line-height: 1.12; margin: 0 0 var(--space-2); }
 h1 { font-size: 42px; } h2 { font-size: 32px; } h3 { font-size: 25px; }
@@ -233,7 +234,7 @@ img { display: block; max-width: 100%; }
 .valor-msg-erro { color: var(--color-negative); }
 .valor-field input {
   flex: 1; min-width: 0; width: 100%; border: none; background: transparent; color: var(--color-text);
-  font-family: var(--font-display); font-size: 26px; outline: none;
+  font-family: var(--font-display); font-size: 26px; outline: none; font-variant-numeric: lining-nums tabular-nums;
 }
 .seg { display: inline-flex; overflow: hidden; border: 1px solid var(--color-divider); border-radius: var(--radius-md); width: 100%; }
 .seg-opt {
@@ -272,7 +273,9 @@ img { display: block; max-width: 100%; }
 .table thead tr { background: linear-gradient(to right, transparent, var(--color-divider) 32px, var(--color-divider) calc(100% - 32px), transparent) no-repeat bottom / 100% 1px; }
 .table tbody tr { background: linear-gradient(to right, transparent, color-mix(in srgb, var(--color-text) 8%, transparent) 32px, color-mix(in srgb, var(--color-text) 8%, transparent) calc(100% - 32px), transparent) no-repeat bottom / 100% 1px; }
 .table tbody tr:hover { background: linear-gradient(color-mix(in srgb, var(--color-text) 4%, transparent), color-mix(in srgb, var(--color-text) 4%, transparent)) no-repeat 0 0 / 100% 100%, linear-gradient(to right, transparent, color-mix(in srgb, var(--color-text) 8%, transparent) 32px, color-mix(in srgb, var(--color-text) 8%, transparent) calc(100% - 32px), transparent) no-repeat bottom / 100% 1px; }
-.num { text-align: right; font-family: var(--font-heading); white-space: nowrap; }
+.num { text-align: right; font-family: var(--font-heading); white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+/* valores alinhados em coluna (categorias, tooltip): algarismos de largura fixa */
+.cat-head .val, .bars-tip b { font-variant-numeric: lining-nums tabular-nums; }
 .pos { color: var(--color-accent); }
 .neg { color: var(--color-text); }
 /* lixeira do Histórico: 44px de toque, alerta no hover */
@@ -331,7 +334,7 @@ img { display: block; max-width: 100%; }
 .hero-demo > .rule { margin: 0; }
 .lp-recurso { display: flex; align-items: flex-start; gap: 14px; min-width: 0; padding: 20px; border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-sm); }
 .lp-recurso-icone { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: var(--color-accent-900); color: var(--color-accent-200); font-size: 22px; }
-.lp-recurso h3 { margin: 0 0 4px; font-family: var(--font-heading); font-size: 16px; font-weight: 600; font-optical-sizing: auto; font-variation-settings: normal; letter-spacing: 0; }
+.lp-recurso h3 { margin: 0 0 4px; font-family: var(--font-heading); font-size: 16px; font-weight: 600; letter-spacing: 0; }
 .lp-recurso p { margin: 0; font-size: 14px; color: var(--color-neutral-400); }
 .lp-lgpd { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; align-items: start; padding: 48px; border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-sm); }
 .lp-lgpd-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
@@ -399,7 +402,7 @@ img { display: block; max-width: 100%; }
 /* ── página de perfil ─────────────────────────────────── */
 .perfil-pagina { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 760px; }
 .perfil-card { display: grid; gap: 16px; min-width: 0; padding: 24px; border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-sm); }
-.perfil-titulo { margin: 0; font-family: var(--font-body); font-size: 16px; font-weight: 600; font-optical-sizing: auto; font-variation-settings: normal; letter-spacing: 0; line-height: 1.3; }
+.perfil-titulo { margin: 0; font-family: var(--font-body); font-size: 16px; font-weight: 600; letter-spacing: 0; line-height: 1.3; }
 .perfil-conta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: start; }
 .perfil-campos { display: grid; gap: 14px; min-width: 0; }
 .perfil-linha { display: flex; gap: 8px; min-width: 0; }
@@ -465,7 +468,7 @@ a.conta-item:hover { text-decoration: none; }
 .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .kpi { border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-sm); padding: 18px; overflow: hidden; }
 .kpi .line { height: 2px; margin: -18px -18px 16px; }
-.kpi .value { margin: 8px 0 0; font-size: 26px; font-family: var(--font-display); }
+.kpi .value { margin: 8px 0 0; font-size: 26px; font-family: var(--font-display); font-weight: 500; font-variant-numeric: lining-nums tabular-nums; }
 .kpi .note { margin: 6px 0 0; font-size: 12px; color: var(--color-neutral-500); }
 /* Visão geral: "Despesas por categoria" (60%) e "Últimos 6 meses" (40%) lado a lado, mesma altura; empilham até 900px */
 .dash-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 14px; align-items: stretch; }
@@ -630,7 +633,7 @@ a.card-hover, button.card-hover, .card-hover[role="button"] { cursor: pointer; }
 .vazio { display: grid; justify-items: center; gap: 10px; padding: 32px 16px; text-align: center; }
 .vazio-falcao { opacity: 0.45; }
 .vazio-falcao svg { display: block; height: 48px; width: auto; }
-.vazio-titulo { margin: 4px 0 0; font-family: var(--font-display); font-weight: 500; font-optical-sizing: none; font-variation-settings: "opsz" 36, "SOFT" 0, "WONK" 0; font-size: 22px; color: var(--color-text); }
+.vazio-titulo { margin: 4px 0 0; font-family: var(--font-display); font-weight: 500; font-optical-sizing: auto; letter-spacing: -0.01em; font-size: 22px; color: var(--color-text); }
 .vazio-texto { margin: 0; max-width: 36ch; font-size: 14px; color: var(--color-neutral-400); }
 .vazio-btn { min-height: 44px; padding-inline: 18px; gap: 8px; }
 .vazio-card { box-shadow: var(--shadow-card); }

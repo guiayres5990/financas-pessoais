@@ -66,4 +66,5 @@ Sempre respeitar a REGRA DE DADOS do `CLAUDE.md` (nada de gravar no Firebase).
 | `--color-neutral-600` do escuro ajustado para `#958777` para passar WCAG AA (decisão do dono, 28/11/2026) | 28/11/2026 |
 | Rótulo "Plano gratuito" retirado do cartão da conta (decisão do dono, 28/11/2026) | 28/11/2026 |
 | Fechamento do frontend: card "Veja" sem projeção e 8º recurso "Ocultar valores"; Relatório abre no ciclo útil; erro de carga com "Tentar de novo"; aviso sem internet; salvar offline avisa na hora; feedback no menu; data vazia do Perfil e card do hero | 28/11/2026 |
+| Fonte dos títulos: Newsreader no lugar da Fraunces (decisão do dono: o "j" e o "f" incomodavam); token `--font-display`, só latin, `text-wrap: balance`, algarismos de linha nos valores. Para voltar: `git revert` deste commit (Fraunces no `afa50a2`) | 28/11/2026 |
 | Bug do valor: "1.000,50" virava R$ 1,00. Agora `parseValor` lê o valor, mostra a prévia e recusa entradas inválidas (lançamentos antigos gravados errado não foram mexidos: o dono apaga e recria) | `c1b79f1` |

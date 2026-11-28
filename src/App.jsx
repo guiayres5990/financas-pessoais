@@ -760,7 +760,7 @@ export default function App() {
                         <div className="donut-hole">
                           <div>
                             <p className="kicker" style={{ fontSize: 10 }}>Total</p>
-                            <p style={{ margin: "2px 0 0", fontSize: 14, fontFamily: "var(--font-heading)" }}>{money(despesas)}</p>
+                            <p style={{ margin: "2px 0 0", fontSize: 14, fontFamily: "var(--font-heading)", fontVariantNumeric: "lining-nums tabular-nums" }}>{money(despesas)}</p>
                           </div>
                         </div>
                       </div>

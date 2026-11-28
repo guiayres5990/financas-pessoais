@@ -116,7 +116,7 @@ export default function Landing({ onEntrar, onCriarConta, dark, onToggleTheme, l
           <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12 }}>
             <div>
               <p className="kicker">{t.saldoMes}</p>
-              <p style={{ margin: "4px 0 0", fontSize: 30, fontFamily: "var(--font-heading)", color: "var(--color-accent-300)" }}>
+              <p style={{ margin: "4px 0 0", fontSize: 30, fontFamily: "var(--font-heading)", fontVariantNumeric: "lining-nums tabular-nums", color: "var(--color-accent-300)" }}>
                 {fmt(2212.5)}
               </p>
             </div>
