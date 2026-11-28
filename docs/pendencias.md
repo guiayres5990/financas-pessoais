@@ -78,4 +78,4 @@ Sempre respeitar a REGRA DE DADOS do `CLAUDE.md` (nada de gravar no Firebase).
 | Passada de qualidade no celular (375/320) e no tema escuro | `9dee261` |
 | Fechamento: card "Veja" sem projeção, 8º recurso, Relatório no ciclo útil, erro de carga, aviso offline, salvar offline, feedback no menu | `76e7234` |
 | `--color-neutral-600` do escuro AA; "Plano gratuito" retirado | `afa50a2` |
-| **Troca da fonte dos títulos para Newsreader** (`@fontsource-variable/newsreader`, só latin com opsz, peso 500, `font-optical-sizing: auto`, `letter-spacing -0.01em`, token único `--font-display`, `lining-nums` nos valores). Pedida como pendente, mas já está feita e conferida no código. Para voltar: `git revert ff202ff` | `ff202ff` |
+| **Troca da fonte dos títulos para Newsreader** (`@fontsource-variable/newsreader`, só latin com opsz, peso 500, `font-optical-sizing: auto`, `letter-spacing -0.01em`, token único `--font-display`, `lining-nums` nos valores). Motivo: o "j" e o "f" da Fraunces incomodavam o dono. Conferido no código e no git log: nenhuma referência à Fraunces em `src/`, `index.html` ou `package.json`. Para voltar: `git revert ff202ff` | `ff202ff` |
