@@ -70,7 +70,8 @@ Dono: Guizera (19, Administração na FGV, São Paulo). Ele está aprendendo: ex
 - Lançamento: obrigatório escolher um atalho OU escrever um detalhe. Bloco "Do que foi esse lançamento?" com dica neutra; erro em coral só depois de tentar salvar (some ao preencher); sem atalhos na categoria, botão "Crie seu primeiro atalho" em destaque.
 - Sem simulador, sem atalhos prontos, sem seletor de idioma na Política, sem destaque no "Legal" do menu, sem nome pessoal na Política.
 - Textos da Landing sobre dados só repetem o que a Política afirma.
-- Manter o `--color-neutral-600` do tema escuro como está (`#8A7C6D`), mesmo abaixo de 4,5:1 em texto pequeno (decisão de 29/11/2026).
+- `--color-neutral-600` do escuro ajustado para `#958777` para passar WCAG AA (decisão do dono, 28/11/2026). O claro segue `#75675A`.
+- Rótulo "Plano gratuito" retirado da interface: o cartão da conta mostra só avatar, nome e seta (decisão do dono, 28/11/2026).
 - Rodapé da Landing só com o essencial: logo, "Política de Privacidade" e "FALC · feito no Brasil · privacidade primeiro". Idioma e tema ficam só no cabeçalho do topo.
 
 ## Comandos úteis

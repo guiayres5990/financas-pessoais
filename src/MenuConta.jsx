@@ -45,7 +45,6 @@ export default function MenuConta({ apelido, foto, email, t, onPerfil, onExporta
         <Avatar nome={apelido || email} foto={foto} />
         <span className="conta-chip-txt">
           <span className="conta-chip-nome">{apelido}</span>
-          <span className="conta-chip-plano">{t.planoGratuito}</span>
         </span>
         <i className="ph ph-caret-up-down conta-chip-icone" />
       </button>

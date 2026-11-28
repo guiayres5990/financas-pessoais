@@ -75,7 +75,6 @@ export const T = {
     erroGoogle: "Erro ao entrar com Google.",
     // sidebar
     exportarCSV: "Exportar CSV",
-    planoGratuito: "Plano gratuito",
     sair: "Sair",
     ocultarValores: "Ocultar valores",
     mostrarValores: "Mostrar valores",
@@ -382,7 +381,6 @@ export const T = {
     continuarGoogle: "Continue with Google",
     erroGoogle: "Error signing in with Google.",
     exportarCSV: "Export CSV",
-    planoGratuito: "Free plan",
     sair: "Sign out",
     ocultarValores: "Hide values",
     mostrarValores: "Show values",

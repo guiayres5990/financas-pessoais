@@ -62,7 +62,8 @@ Sempre respeitar a REGRA DE DADOS do `CLAUDE.md` (nada de gravar no Firebase).
 | Histórico com rodapé só de contagem; ordem data/criadoEm desc em todas as listas; logo leva à Visão geral; foco só no teclado; atalhos do Relatório até a véspera, datas locais e aviso de data invertida | 28/11/2026 |
 | Relatório: setas entre ciclos (até o 1º lançamento e até o ciclo de hoje, "em andamento") e dia de pagamento lembrado no navegador | 28/11/2026 |
 | Relatório: atalho selecionado, setas, campos e "Período:" sempre com o mesmo intervalo (fonte única `cicloDatas`) | 28/11/2026 |
-| Passada de qualidade no celular (375/320) e no tema escuro: lista em blocos, menu em linha própria, toque de 44px, campos de 16px, placeholders e textos com contraste AA, `color-scheme`, tema sem piscar | 29/11/2026 |
-| Decisão do dono: manter `--color-neutral-600` do escuro (`#8A7C6D`, 4,32:1) como está | 29/11/2026 |
-| Fechamento do frontend: card "Veja" sem projeção e 8º recurso "Ocultar valores"; Relatório abre no ciclo útil; erro de carga com "Tentar de novo"; aviso sem internet; salvar offline avisa na hora; feedback no menu; data vazia do Perfil e card do hero | 29/11/2026 |
+| Passada de qualidade no celular (375/320) e no tema escuro: lista em blocos, menu em linha própria, toque de 44px, campos de 16px, placeholders e textos com contraste AA, `color-scheme`, tema sem piscar | 28/11/2026 |
+| `--color-neutral-600` do escuro ajustado para `#958777` para passar WCAG AA (decisão do dono, 28/11/2026) | 28/11/2026 |
+| Rótulo "Plano gratuito" retirado do cartão da conta (decisão do dono, 28/11/2026) | 28/11/2026 |
+| Fechamento do frontend: card "Veja" sem projeção e 8º recurso "Ocultar valores"; Relatório abre no ciclo útil; erro de carga com "Tentar de novo"; aviso sem internet; salvar offline avisa na hora; feedback no menu; data vazia do Perfil e card do hero | 28/11/2026 |
 | Bug do valor: "1.000,50" virava R$ 1,00. Agora `parseValor` lê o valor, mostra a prévia e recusa entradas inválidas (lançamentos antigos gravados errado não foram mexidos: o dono apaga e recria) | `c1b79f1` |

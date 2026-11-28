@@ -12,7 +12,7 @@
   --color-neutral-300: #CFC3B2;
   --color-neutral-400: #B3A593;
   --color-neutral-500: #968878;
-  --color-neutral-600: #8A7C6D;
+  --color-neutral-600: #958777; /* era #8A7C6D (4,32:1); ajustado para passar WCAG AA no escuro (28/11/2026) */
   --color-neutral-700: #5E5246;
   --color-neutral-800: #41372F;
   --color-neutral-900: #2A211B;
@@ -432,7 +432,6 @@ img { display: block; max-width: 100%; }
 .conta-chip:hover { background: color-mix(in srgb, var(--color-text) 7%, var(--color-surface)); }
 .conta-chip-txt { display: grid; flex: 1; min-width: 0; line-height: 1.3; }
 .conta-chip-nome { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.conta-chip-plano { font-size: 10px; color: var(--color-neutral-600); }
 .conta-chip-icone { flex: none; font-size: 14px; color: var(--color-neutral-500); }
 .conta-menu { position: absolute; bottom: calc(100% + 8px); left: 0; width: 268px; max-width: calc(100vw - 24px); padding: 6px; border-radius: 16px; background: var(--color-surface); box-shadow: var(--shadow-lg); z-index: 300; }
 .conta-cab { display: flex; align-items: center; gap: 12px; padding: 10px; min-width: 0; }
